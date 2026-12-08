@@ -1,17 +1,19 @@
 # Custom base image for better-npm
-# Builds nginx 1.31.0 directly with lua-nginx-module (bypassing OpenResty's patcher)
-# Fixes CVE-2026-42945 (heap buffer overflow in nginx < 1.31.0)
+# Builds nginx 1.31.10 directly with lua-nginx-module (bypassing OpenResty's patcher)
+# Fixes CVE-2026-42945, CVE-2026-8711, CVE-2026-9256, CVE-2026-15176, CVE-2026-95101,
+# nginx2root (CVE-2026-123007, CVE-2026-123633), and CVE-2026-132779
 
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 ARG TARGETPLATFORM=linux/amd64
 
-ENV NGINX_VERSION=1.31.0 \
-    NDK_VERSION=0.3.3 \
-    LUA_NGINX_VERSION=0.10.27 \
-    LUA_RESTY_CORE_VERSION=0.1.29 \
-    LUA_RESTY_LRUCACHE_VERSION=0.13 \
-    NODE_MAJOR=20
+ENV NGINX_VERSION=1.31.10 \
+    LUAJIT_VERSION=v2.1-20261117 \
+    NDK_VERSION=0.3.6 \
+    LUA_NGINX_VERSION=0.10.32rc8 \
+    LUA_RESTY_CORE_VERSION=0.1.35rc3 \
+    LUA_RESTY_LRUCACHE_VERSION=0.15 \
+    NODE_MAJOR=26
 
 # Build + runtime dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -20,14 +22,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     wget \
     git \
-    libpcre3-dev \
+    libpcre2-dev \
     libssl-dev \
     zlib1g-dev \
     libgd-dev \
     libgeoip-dev \
+    libmaxminddb-dev \
     libxml2-dev \
     libxslt1-dev \
     libperl-dev \
+    libffi-dev \
     perl \
     gnupg2 \
     lsb-release \
@@ -39,16 +43,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     logrotate \
     jq \
     openssl \
-    libpcre3 \
-    libssl3 \
+    libpcre2-8-0 \
     zlib1g \
-    libgeoip1 \
-    libxml2 \
-    libxslt1.1 \
     && rm -rf /var/lib/apt/lists/*
 
-# Build LuaJIT from GitHub (luajit.org is unreachable)
-RUN git clone --depth=1 --branch v2.1 https://github.com/LuaJIT/LuaJIT.git /tmp/luajit \
+# Build OpenResty LuaJIT2 from GitHub (compatible with lua-nginx-module 0.10.32+)
+RUN git clone --depth=1 --branch "${LUAJIT_VERSION}" https://github.com/openresty/luajit2.git /tmp/luajit \
     && cd /tmp/luajit \
     && make -j"$(nproc)" \
     && make install PREFIX=/usr/local/luajit \
@@ -62,13 +62,13 @@ ENV LUAJIT_LIB=/usr/local/luajit/lib \
 # Download nginx + Lua modules
 RUN cd /tmp \
     && wget -q "https://nginx.org/download/nginx-${NGINX_VERSION}.tar.gz" \
-    && wget -q "https://github.com/simplresty/ngx_devel_kit/archive/refs/tags/v${NDK_VERSION}.tar.gz" -O ndk.tar.gz \
+    && wget -q "https://github.com/openresty/ngx_devel_kit/archive/refs/tags/v${NDK_VERSION}.tar.gz" -O ndk.tar.gz \
     && wget -q "https://github.com/openresty/lua-nginx-module/archive/refs/tags/v${LUA_NGINX_VERSION}.tar.gz" -O lua-nginx.tar.gz \
     && tar xf "nginx-${NGINX_VERSION}.tar.gz" \
     && tar xf ndk.tar.gz \
     && tar xf lua-nginx.tar.gz
 
-# Build nginx 1.31.0 with Lua support
+# Build nginx with Lua support
 RUN cd /tmp/nginx-${NGINX_VERSION} \
     && ./configure \
         --prefix=/usr/local/nginx \
@@ -163,9 +163,13 @@ RUN groupadd -g 1000 npm \
 
 # certbot via venv
 RUN python3 -m venv /opt/certbot \
-    && /opt/certbot/bin/pip install --upgrade pip \
-    && /opt/certbot/bin/pip install \
+    && /opt/certbot/bin/pip install --no-cache-dir --upgrade pip \
+    && /opt/certbot/bin/pip install --no-cache-dir --upgrade pyopenssl cryptography cffi \
+    && /opt/certbot/bin/pip install --no-cache-dir \
         certbot \
+        tldextract \
+        zope \
+        pip-system-certs \
         certbot-dns-cloudflare \
         certbot-dns-route53 \
         certbot-dns-digitalocean \
@@ -178,21 +182,23 @@ RUN python3 -m venv /opt/certbot \
         certbot-dns-ovh \
         certbot-dns-rfc2136 \
         certbot-dns-sakuracloud \
+    && sed -i 's/include-system-site-packages = false/include-system-site-packages = true/g' /opt/certbot/pyvenv.cfg \
     && ln -sf /opt/certbot/bin/certbot /usr/bin/certbot
 
-# Node.js 20.x
+# Node.js via NodeSource
 RUN curl -fsSL https://deb.nodesource.com/setup_${NODE_MAJOR}.x | bash - \
     && apt-get install -y --no-install-recommends nodejs \
     && npm install -g yarn \
     && rm -rf /var/lib/apt/lists/*
 
-ENV PATH=/usr/sbin:$PATH \
-    LUA_PATH="/usr/local/nginx/lualib/?.lua;/usr/local/nginx/lualib/?/init.lua;;" \
-    LUA_CPATH="/usr/local/nginx/lualib/?.so;;"
+ENV PATH=/usr/sbin:/opt/certbot/bin:$PATH \
+    SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt \
+    LUA_PATH="/usr/local/nginx/lib/lua/?.lua;/usr/local/nginx/lib/lua/?/init.lua;;" \
+    LUA_CPATH="/usr/local/nginx/lib/lua/?.so;;"
 
 # Validate nginx binary version
 RUN nginx -V 2>&1 | grep "nginx/${NGINX_VERSION}" \
-    && echo "==> nginx ${NGINX_VERSION} OK, CVE-2026-42945 patched"
+    && echo "==> nginx ${NGINX_VERSION} OK, security patches applied"
 
 LABEL org.opencontainers.image.source="https://github.com/snxRCS/better-npm" \
-      org.label-schema.description="better-npm base: nginx ${NGINX_VERSION} + Lua (CVE-2026-42945 fix)"
+      org.label-schema.description="better-npm base: nginx ${NGINX_VERSION} + Lua (nginx2root + CVE-2026-132779 fixes)"
