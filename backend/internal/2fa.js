@@ -34,7 +34,9 @@ const internal2fa = {
 	 */
 	isEnabled: async (userId) => {
 		const auth = await internal2fa.getUserPasswordAuthSafe(userId);
-		if (!auth) return false;
+		if (!auth) {
+			return false;
+		}
 		return auth?.meta?.totp_enabled === true;
 	},
 
@@ -165,12 +167,12 @@ const internal2fa = {
 		}
 
 		const result = await verify({
-            token: code,
-            secret: auth.meta.totp_secret,
-            guardrails: createGuardrails({
-                MIN_SECRET_BYTES: 10,
-            }),
-        });
+			token: code,
+			secret: auth.meta.totp_secret,
+			guardrails: createGuardrails({
+				MIN_SECRET_BYTES: 10,
+			}),
+		});
 
 		if (!result.valid) {
 			throw new errs.AuthError("Invalid verification code");
@@ -199,7 +201,9 @@ const internal2fa = {
 	 */
 	verifyForLogin: async (userId, token) => {
 		const auth = await internal2fa.getUserPasswordAuthSafe(userId);
-		if (!auth) return false;
+		if (!auth) {
+			return false;
+		}
 		const secret = auth?.meta?.totp_secret || false;
 
 		if (!secret) {
@@ -259,7 +263,10 @@ const internal2fa = {
 	regenerateBackupCodes: async (access, userId, token) => {
 		await access.can("users:password", userId);
 		await internalUser.get(access, { id: userId });
-		const auth = await internal2fa.getUserPasswordAuth(userId);
+		const auth = await internal2fa.getUserPasswordAuthSafe(userId);
+		if (!auth) {
+			return { enabled: false, backup_codes_remaining: 0 };
+		}
 		const enabled = auth?.meta?.totp_enabled === true;
 		const secret = auth?.meta?.totp_secret || false;
 
@@ -294,22 +301,16 @@ const internal2fa = {
 
 	/**
 	 * Safe version: returns null instead of throwing if no password auth exists.
-	 * Used for LDAP users who only have type "ldap" auth records.
+	 * Used for LDAP/SSO users who do not have type "password" auth records.
 	 */
 	getUserPasswordAuthSafe: async (userId) => {
-		return await authModel
-			.query()
-			.where("user_id", userId)
-			.andWhere("type", "password")
-			.first() || null;
+		return (
+			(await authModel.query().where("user_id", userId).andWhere("type", "password").first()) || null
+		);
 	},
 
 	getUserPasswordAuth: async (userId) => {
-		const auth = await authModel
-			.query()
-			.where("user_id", userId)
-			.andWhere("type", "password")
-			.first();
+		const auth = await authModel.query().where("user_id", userId).andWhere("type", "password").first();
 
 		if (!auth) {
 			throw new errs.ItemNotFoundError("Auth not found");

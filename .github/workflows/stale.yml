@@ -8,9 +8,8 @@ jobs:
   stale:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/stale@v10
+      - uses: actions/stale@v11
         with:
-          exempt-pr-labels: 'dependencies'
           stale-issue-label: 'stale'
           stale-pr-label: 'stale'
           stale-issue-message: 'Issue is now considered stale. If you want to keep it open, please comment :+1:'

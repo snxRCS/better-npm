@@ -2,31 +2,29 @@
 
 ## Supported Versions
 
+Only the latest stable release receives security updates.
+Older versions are not actively maintained.
+
 | Version | Supported |
-|---------|-----------|
-| 2.x.x   | Yes       |
-| < 2.0   | No        |
+| ------- | --------- |
+| 2.16.x (latest) | :white_check_mark: |
+| < 2.16.0 | :x: |
+
+Docker images: `jc21/nginx-proxy-manager:latest`, `jc21/nginx-proxy-manager:2`
+
+See all releases: https://github.com/NginxProxyManager/nginx-proxy-manager/releases
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability, please report it responsibly:
+**Do NOT open a public GitHub Issue to report a security vulnerability.**
 
-1. **Do NOT create a public GitHub issue**
-2. Open a private security advisory on GitHub or send an email to the maintainers with:
-   - Description of the vulnerability
-   - Steps to reproduce
-   - Potential impact
-3. You will receive a response within 48 hours
+Use GitHub's private vulnerability reporting:
+https://github.com/NginxProxyManager/nginx-proxy-manager/security/advisories/new
 
-## LDAP Security Notes
+Please include:
+- Affected version (Docker image tag or release)
+- Description of the vulnerability
+- Steps to reproduce
+- Potential impact
 
-- LDAP bind passwords are stored encrypted in the database
-- Use LDAPS (port 636) or STARTTLS for encrypted LDAP connections
-- Service account credentials should have minimal read-only permissions
-- The proxy auth endpoint (`/api/ldap/auth`) uses HTTP Basic authentication — always use HTTPS
-
-## Fixed Vulnerabilities
-
-| CVE | Severity | Component | Fixed in Version | Description |
-|-----|----------|-----------|-----------------|-------------|
-| [CVE-2026-42945](https://nginx.org/en/CHANGELOG) | Critical | NGINX < 1.31.0 | v3.0.3 | Heap buffer overflow in `ngx_http_rewrite_module`, potential RCE when ASLR is disabled |
+Once a fix is available, a public GitHub Security Advisory will be published.

@@ -1,5 +1,20 @@
 # Changelog
 
+## v3.1.0 — 2026-12-08
+
+### Security & NGINX Fixes
+
+- **NGINX 1.31.10** — Rebuilt custom base image on Debian Trixie with `nginx 1.31.10`, `LuaJIT2` (`v2.1-20261117`), `ngx_devel_kit` (`v0.3.6`), `lua-nginx-module` (`v0.10.32rc8`), `lua-resty-core` (`v0.1.35rc3`), `lua-resty-lrucache` (`v0.15`), and `Node 26`, resolving `nginx2root` HTTP/2 vulnerabilities (**CVE-2026-123007**, **CVE-2026-123633**), `ssl_early_data` DoS (**CVE-2026-132779**), and earlier 2026 NGINX CVEs (**CVE-2026-8711**, **CVE-2026-9256**, **CVE-2026-15176**, **CVE-2026-95101**).
+- **Rate Limiting & Anti-Oracle Auth** — Added per-IP/identity rate limiters on `/tokens` and `/tokens/2fa` backed by `X-NPM-Peer-Addr` / `X-NPM-Peer-Secret` (`45-admin-port.sh`), timing-safe dummy password verification, and automatic JWT revocation on password changes.
+- **NGINX Config Hardening** — Merged upstream `NginxProxyManager` fixes including `$forward_host` port preservation (`proxy-variables.conf`), isolated asset cache keys, strict host/access-list value validation (`nginx-values.js`), deny-all fallback when an access list fails to load, and stream `reuseport`.
+
+### Upstream Sync (`NginxProxyManager` v2.15.0 – v2.17.1+)
+
+- Merged upstream `NginxProxyManager/nginx-proxy-manager` (`develop` / `v2.17.1+`) while preserving all Better NPM features (LDAP/AD, SSO, 2FA, Uptime Monitor, Live Traffic, Docker Container Selector, Sidebar UI, Docsify docs).
+- Added Log Viewer UI (`/logs` and per-host log modal), per-path Access Lists in Proxy Hosts, sortable tables (`@tanstack/react-table` v9), local QR code generation for 2FA, unsaved-changes confirmation (`FormModal`), `NPM_ADMIN_PORT` support, `s6-overlay` `3.2.3.2`, updated Certbot DNS plugins, and new translations (`az`, `et`, `fa`, `pt-br`, `uk`, `zh-tw`).
+
+---
+
 ## v3.0.4 — 2026-05-15
 
 ### Security

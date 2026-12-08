@@ -1,7 +1,4 @@
 {
-	"unknown-error": {
-		"defaultMessage": "Unknown error"
-	},
 	"2fa.backup-codes-remaining": {
 		"defaultMessage": "Backup codes remaining: {count}"
 	},
@@ -74,6 +71,12 @@
 	"access-list.help.rules-order": {
 		"defaultMessage": "Note that the allow and deny directives will be applied in the order they are defined."
 	},
+	"access-list.inherit": {
+		"defaultMessage": "Inherit from Proxy Host"
+	},
+	"access-list.inherit.subtitle": {
+		"defaultMessage": "Uses the proxy host's access list"
+	},
 	"access-list.pass-auth": {
 		"defaultMessage": "Pass Auth to Upstream"
 	},
@@ -104,6 +107,9 @@
 	"action.allow": {
 		"defaultMessage": "Allow"
 	},
+	"action.clear": {
+		"defaultMessage": "Clear"
+	},
 	"action.close": {
 		"defaultMessage": "Close"
 	},
@@ -124,6 +130,9 @@
 	},
 	"action.enable": {
 		"defaultMessage": "Enable"
+	},
+	"action.logs": {
+		"defaultMessage": "Logs"
 	},
 	"action.permissions": {
 		"defaultMessage": "Permissions"
@@ -207,22 +216,22 @@
 		"defaultMessage": "This section requires some knowledge about Certbot and its DNS plugins. Please consult the respective plugins documentation."
 	},
 	"certificates.http.reachability-404": {
-		"defaultMessage": "There is a server found at this domain but it does not seem to be Better NPM. Please make sure your domain points to the IP where your Better NPM instance is running."
+		"defaultMessage": "There is a server found at this domain but it does not seem to be Nginx Proxy Manager. Please make sure your domain points to the IP where your NPM instance is running."
 	},
 	"certificates.http.reachability-failed-to-check": {
 		"defaultMessage": "Failed to check the reachability due to a communication error with site24x7.com."
 	},
 	"certificates.http.reachability-not-resolved": {
-		"defaultMessage": "There is no server available at this domain. Please make sure your domain exists and points to the IP where your Better NPM instance is running and if necessary port 80 is forwarded in your router."
+		"defaultMessage": "There is no server available at this domain. Please make sure your domain exists and points to the IP where your NPM instance is running and if necessary port 80 is forwarded in your router."
 	},
 	"certificates.http.reachability-ok": {
 		"defaultMessage": "Your server is reachable and creating certificates should be possible."
 	},
 	"certificates.http.reachability-other": {
-		"defaultMessage": "There is a server found at this domain but it returned an unexpected status code {code}. Is it the Better NPM server? Please make sure your domain points to the IP where your Better NPM instance is running."
+		"defaultMessage": "There is a server found at this domain but it returned an unexpected status code {code}. Is it the NPM server? Please make sure your domain points to the IP where your NPM instance is running."
 	},
 	"certificates.http.reachability-wrong-data": {
-		"defaultMessage": "There is a server found at this domain but it returned an unexpected data. Is it the Better NPM server? Please make sure your domain points to the IP where your Better NPM instance is running."
+		"defaultMessage": "There is a server found at this domain but it returned an unexpected data. Is it the NPM server? Please make sure your domain points to the IP where your NPM instance is running."
 	},
 	"certificates.http.test-results": {
 		"defaultMessage": "Test Results"
@@ -268,6 +277,9 @@
 	},
 	"column.email": {
 		"defaultMessage": "Email"
+	},
+	"column.error": {
+		"defaultMessage": "Error"
 	},
 	"column.event": {
 		"defaultMessage": "Event"
@@ -428,6 +440,9 @@
 	"footer.github-fork": {
 		"defaultMessage": "Fork me on Github"
 	},
+	"form.unsaved-changes": {
+		"defaultMessage": "You have unsaved changes. Are you sure you want to discard them?"
+	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Block Common Exploits"
 	},
@@ -455,14 +470,17 @@
 	"http-only": {
 		"defaultMessage": "HTTP Only"
 	},
-	"lets-encrypt": {
-		"defaultMessage": "Let's Encrypt"
+	"ldap.admin-group": {
+		"defaultMessage": "Admin Group"
 	},
-	"lets-encrypt-via-dns": {
-		"defaultMessage": "Let's Encrypt via DNS"
+	"ldap.admin-group.help": {
+		"defaultMessage": "Users in this LDAP group will be assigned the admin role. Leave empty to manage roles manually."
 	},
-	"lets-encrypt-via-http": {
-		"defaultMessage": "Let's Encrypt via HTTP"
+	"ldap.attribute-mapping": {
+		"defaultMessage": "Attribute Mapping"
+	},
+	"ldap.attribute-mapping.desc": {
+		"defaultMessage": "Map LDAP attributes to user fields"
 	},
 	"ldap.auth-mode": {
 		"defaultMessage": "Authentication Mode"
@@ -470,14 +488,14 @@
 	"ldap.auth-mode.internal": {
 		"defaultMessage": "Only Internal"
 	},
-	"ldap.auth-mode.internal.desc": {
-		"defaultMessage": "Only local username/password authentication. LDAP is completely disabled."
-	},
 	"ldap.auth-mode.internal-ldap": {
 		"defaultMessage": "Internal + LDAP"
 	},
 	"ldap.auth-mode.internal-ldap.desc": {
 		"defaultMessage": "Users can log in with either local credentials or LDAP. Local auth is tried first, then LDAP as fallback."
+	},
+	"ldap.auth-mode.internal.desc": {
+		"defaultMessage": "Only local username/password authentication. LDAP is completely disabled."
 	},
 	"ldap.auth-mode.ldap-only": {
 		"defaultMessage": "Only LDAP"
@@ -485,104 +503,17 @@
 	"ldap.auth-mode.ldap-only.desc": {
 		"defaultMessage": "Only LDAP authentication is allowed. Local passwords are ignored. Make sure at least one LDAP admin user exists!"
 	},
-	"ldap.connection-status": {
-		"defaultMessage": "Connection Status"
+	"ldap.auto-create-user": {
+		"defaultMessage": "Auto-create user on first login"
 	},
-	"ldap.connection-status.desc": {
-		"defaultMessage": "Live connection status to your LDAP server"
+	"ldap.auto-create-user.help": {
+		"defaultMessage": "Automatically create a local user account when an LDAP user logs in for the first time."
 	},
-	"ldap.status.checking": {
-		"defaultMessage": "Checking..."
+	"ldap.base-dn": {
+		"defaultMessage": "Base DN"
 	},
-	"ldap.status.connected": {
-		"defaultMessage": "Connected"
-	},
-	"ldap.status.disconnected": {
-		"defaultMessage": "Disconnected"
-	},
-	"ldap.user-sync": {
-		"defaultMessage": "User Sync"
-	},
-	"ldap.user-sync.desc": {
-		"defaultMessage": "Manually sync all LDAP users into Better NPM. New users will be created, existing users will be updated."
-	},
-	"ldap.user-sync.button": {
-		"defaultMessage": "Sync LDAP Users"
-	},
-	"ldap.user-sync.syncing": {
-		"defaultMessage": "Syncing Users..."
-	},
-	"ldap.user-sync.complete": {
-		"defaultMessage": "Sync Complete:"
-	},
-	"ldap.user-sync.failed": {
-		"defaultMessage": "Sync Failed:"
-	},
-	"ldap.user-sync.error": {
-		"defaultMessage": "User sync failed"
-	},
-	"ldap.connection-settings": {
-		"defaultMessage": "Connection Settings"
-	},
-	"ldap.connection-settings.desc": {
-		"defaultMessage": "Configure the connection to your LDAP server"
-	},
-	"ldap.host": {
-		"defaultMessage": "LDAP Host"
-	},
-	"ldap.host.help": {
-		"defaultMessage": "Hostname or IP address of the LDAP server. Leave empty if using a full URL below."
-	},
-	"ldap.port": {
-		"defaultMessage": "Port"
-	},
-	"ldap.url": {
-		"defaultMessage": "LDAP URL (optional, overrides host/port)"
-	},
-	"ldap.url.help": {
-		"defaultMessage": "Full LDAP URL. Use ldaps:// for SSL/TLS. Overrides host and port if set."
-	},
-	"ldap.starttls": {
-		"defaultMessage": "Use STARTTLS"
-	},
-	"ldap.starttls.help": {
-		"defaultMessage": "Upgrade connection to TLS using STARTTLS extension"
-	},
-	"ldap.tls-verify": {
-		"defaultMessage": "Verify TLS Certificate"
-	},
-	"ldap.tls-verify.help": {
-		"defaultMessage": "Disable for self-signed certificates (not recommended for production)"
-	},
-	"ldap.multi-server": {
-		"defaultMessage": "Multi-Server Failover (optional)"
-	},
-	"ldap.multi-server.desc": {
-		"defaultMessage": "Add multiple LDAP servers for high availability. If configured, these override the single host/URL above. Servers are tried in priority order (lower number = higher priority)."
-	},
-	"ldap.multi-server.url": {
-		"defaultMessage": "Server URL"
-	},
-	"ldap.multi-server.priority": {
-		"defaultMessage": "Priority"
-	},
-	"ldap.multi-server.label-placeholder": {
-		"defaultMessage": "Label (opt.)"
-	},
-	"ldap.multi-server.priority.help": {
-		"defaultMessage": "Priority (lower = tried first)"
-	},
-	"ldap.multi-server.label": {
-		"defaultMessage": "Label"
-	},
-	"ldap.multi-server.servers": {
-		"defaultMessage": "servers"
-	},
-	"ldap.multi-server.remove": {
-		"defaultMessage": "Remove server"
-	},
-	"ldap.multi-server.add": {
-		"defaultMessage": "Add Server"
+	"ldap.base-dn.help": {
+		"defaultMessage": "Base distinguished name for user search. For LLDAP: ou=people,dc=example,dc=com"
 	},
 	"ldap.bind-credentials": {
 		"defaultMessage": "Bind Credentials"
@@ -599,44 +530,23 @@
 	"ldap.bind-password": {
 		"defaultMessage": "Bind Password"
 	},
-	"ldap.search-settings": {
-		"defaultMessage": "Search Settings"
+	"ldap.connect-timeout": {
+		"defaultMessage": "Connect Timeout (ms)"
 	},
-	"ldap.search-settings.desc": {
-		"defaultMessage": "Configure how users are found in the LDAP directory"
+	"ldap.connection-settings": {
+		"defaultMessage": "Connection Settings"
 	},
-	"ldap.base-dn": {
-		"defaultMessage": "Base DN"
+	"ldap.connection-settings.desc": {
+		"defaultMessage": "Configure the connection to your LDAP server"
 	},
-	"ldap.base-dn.help": {
-		"defaultMessage": "Base distinguished name for user search. For LLDAP: ou=people,dc=example,dc=com"
+	"ldap.connection-status": {
+		"defaultMessage": "Connection Status"
 	},
-	"ldap.user-dn-template": {
-		"defaultMessage": "User DN Template (for direct bind, optional)"
-	},
-	"ldap.user-dn-template.help": {
-		"defaultMessage": "Template for constructing the user DN directly. '{{USERNAME}}' will be replaced. Used when no service account is configured."
-	},
-	"ldap.search-filter": {
-		"defaultMessage": "Search Filter"
-	},
-	"ldap.search-filter.help": {
-		"defaultMessage": "LDAP search filter. '{{USERNAME}}' is replaced with the login username. For Active Directory: (sAMAccountName='{{USERNAME}}'). For LLDAP: (|(uid='{{USERNAME}}')(mail='{{USERNAME}}'))"
-	},
-	"ldap.attribute-mapping": {
-		"defaultMessage": "Attribute Mapping"
-	},
-	"ldap.attribute-mapping.desc": {
-		"defaultMessage": "Map LDAP attributes to user fields"
+	"ldap.connection-status.desc": {
+		"defaultMessage": "Live connection status to your LDAP server"
 	},
 	"ldap.email-attribute": {
 		"defaultMessage": "Email Attribute"
-	},
-	"ldap.name-attribute": {
-		"defaultMessage": "Name Attribute"
-	},
-	"ldap.name-attribute.help": {
-		"defaultMessage": "For LLDAP: displayName or cn"
 	},
 	"ldap.group-attribute": {
 		"defaultMessage": "Group Attribute"
@@ -647,26 +557,77 @@
 	"ldap.group-role-mapping.desc": {
 		"defaultMessage": "Optionally map LDAP groups to NPM admin role"
 	},
-	"ldap.admin-group": {
-		"defaultMessage": "Admin Group"
+	"ldap.host": {
+		"defaultMessage": "LDAP Host"
 	},
-	"ldap.admin-group.help": {
-		"defaultMessage": "Users in this LDAP group will be assigned the admin role. Leave empty to manage roles manually."
+	"ldap.host.help": {
+		"defaultMessage": "Hostname or IP address of the LDAP server. Leave empty if using a full URL below."
 	},
-	"ldap.sync-admin-group": {
-		"defaultMessage": "Sync admin role on every login"
+	"ldap.multi-server": {
+		"defaultMessage": "Multi-Server Failover (optional)"
 	},
-	"ldap.sync-admin-group.help": {
-		"defaultMessage": "When enabled, the admin role is granted/revoked on each login based on LDAP group membership."
+	"ldap.multi-server.add": {
+		"defaultMessage": "Add Server"
 	},
-	"ldap.auto-create-user": {
-		"defaultMessage": "Auto-create user on first login"
+	"ldap.multi-server.desc": {
+		"defaultMessage": "Add multiple LDAP servers for high availability. If configured, these override the single host/URL above. Servers are tried in priority order (lower number = higher priority)."
 	},
-	"ldap.auto-create-user.help": {
-		"defaultMessage": "Automatically create a local user account when an LDAP user logs in for the first time."
+	"ldap.multi-server.label": {
+		"defaultMessage": "Label"
+	},
+	"ldap.multi-server.label-placeholder": {
+		"defaultMessage": "Label (opt.)"
+	},
+	"ldap.multi-server.priority": {
+		"defaultMessage": "Priority"
+	},
+	"ldap.multi-server.priority.help": {
+		"defaultMessage": "Priority (lower = tried first)"
+	},
+	"ldap.multi-server.remove": {
+		"defaultMessage": "Remove server"
+	},
+	"ldap.multi-server.servers": {
+		"defaultMessage": "servers"
+	},
+	"ldap.multi-server.url": {
+		"defaultMessage": "Server URL"
+	},
+	"ldap.name-attribute": {
+		"defaultMessage": "Name Attribute"
+	},
+	"ldap.name-attribute.help": {
+		"defaultMessage": "For LLDAP: displayName or cn"
+	},
+	"ldap.port": {
+		"defaultMessage": "Port"
+	},
+	"ldap.save-failed": {
+		"defaultMessage": "Failed to save LDAP configuration"
+	},
+	"ldap.search-filter": {
+		"defaultMessage": "Search Filter"
+	},
+	"ldap.search-filter.help": {
+		"defaultMessage": "LDAP search filter. '{{USERNAME}}' is replaced with the login username. For Active Directory: (sAMAccountName='{{USERNAME}}'). For LLDAP: (|(uid='{{USERNAME}}')(mail='{{USERNAME}}'))"
+	},
+	"ldap.search-settings": {
+		"defaultMessage": "Search Settings"
+	},
+	"ldap.search-settings.desc": {
+		"defaultMessage": "Configure how users are found in the LDAP directory"
+	},
+	"ldap.search-timeout": {
+		"defaultMessage": "Search Timeout (ms)"
 	},
 	"ldap.sso": {
 		"defaultMessage": "SSO / Trusted Header Authentication"
+	},
+	"ldap.sso.admin-emails": {
+		"defaultMessage": "SSO Admin Emails"
+	},
+	"ldap.sso.admin-emails.help": {
+		"defaultMessage": "Comma-separated list of email addresses that should always receive admin role via SSO. These users are promoted to admin on every SSO login, regardless of Remote-Groups."
 	},
 	"ldap.sso.desc": {
 		"defaultMessage": "Enable Single Sign-On via trusted reverse proxy headers (e.g. Authelia, Authentik, Keycloak). When enabled, users authenticated by your reverse proxy are automatically logged in."
@@ -677,11 +638,17 @@
 	"ldap.sso.enable.help": {
 		"defaultMessage": "When enabled, the login page will check for Remote-Email / Remote-User / Remote-Name headers set by your reverse proxy (e.g. Authelia) and automatically log users in. Users are auto-created if they don't exist. 2FA is skipped for SSO users."
 	},
-	"ldap.sso.admin-emails": {
-		"defaultMessage": "SSO Admin Emails"
+	"ldap.sso.header.email": {
+		"defaultMessage": "User's email address (required)"
 	},
-	"ldap.sso.admin-emails.help": {
-		"defaultMessage": "Comma-separated list of email addresses that should always receive admin role via SSO. These users are promoted to admin on every SSO login, regardless of Remote-Groups."
+	"ldap.sso.header.groups": {
+		"defaultMessage": "Comma-separated groups (optional, used for admin role mapping)"
+	},
+	"ldap.sso.header.name": {
+		"defaultMessage": "Display name (optional)"
+	},
+	"ldap.sso.header.user": {
+		"defaultMessage": "Username (optional)"
 	},
 	"ldap.sso.logout-url": {
 		"defaultMessage": "SSO Logout URL"
@@ -689,35 +656,32 @@
 	"ldap.sso.logout-url.help": {
 		"defaultMessage": "When a user logs out of NPM, they will be redirected to this URL to also end their SSO session (e.g. Authelia, Authentik, Keycloak logout endpoint)."
 	},
-	"ldap.sso.setup-required": {
-		"defaultMessage": "Setup required:"
-	},
 	"ldap.sso.setup-desc": {
 		"defaultMessage": "Your reverse proxy must be configured to set the following headers when forwarding requests to NPM:"
 	},
-	"ldap.sso.header.email": {
-		"defaultMessage": "User's email address (required)"
+	"ldap.sso.setup-required": {
+		"defaultMessage": "Setup required:"
 	},
-	"ldap.sso.header.user": {
-		"defaultMessage": "Username (optional)"
+	"ldap.starttls": {
+		"defaultMessage": "Use STARTTLS"
 	},
-	"ldap.sso.header.name": {
-		"defaultMessage": "Display name (optional)"
+	"ldap.starttls.help": {
+		"defaultMessage": "Upgrade connection to TLS using STARTTLS extension"
 	},
-	"ldap.sso.header.groups": {
-		"defaultMessage": "Comma-separated groups (optional, used for admin role mapping)"
+	"ldap.status.checking": {
+		"defaultMessage": "Checking..."
 	},
-	"ldap.timeouts": {
-		"defaultMessage": "Timeouts"
+	"ldap.status.connected": {
+		"defaultMessage": "Connected"
 	},
-	"ldap.timeouts.desc": {
-		"defaultMessage": "Connection and search timeout settings (in milliseconds)"
+	"ldap.status.disconnected": {
+		"defaultMessage": "Disconnected"
 	},
-	"ldap.connect-timeout": {
-		"defaultMessage": "Connect Timeout (ms)"
+	"ldap.sync-admin-group": {
+		"defaultMessage": "Sync admin role on every login"
 	},
-	"ldap.search-timeout": {
-		"defaultMessage": "Search Timeout (ms)"
+	"ldap.sync-admin-group.help": {
+		"defaultMessage": "When enabled, the admin role is granted/revoked on each login based on LDAP group membership."
 	},
 	"ldap.test-connection": {
 		"defaultMessage": "Test Connection"
@@ -725,26 +689,77 @@
 	"ldap.test-connection.failed": {
 		"defaultMessage": "Connection test failed"
 	},
-	"ldap.save-failed": {
-		"defaultMessage": "Failed to save LDAP configuration"
+	"ldap.test-failed-label": {
+		"defaultMessage": "Failed:"
 	},
 	"ldap.test-success": {
 		"defaultMessage": "Success!"
 	},
-	"ldap.test-failed-label": {
-		"defaultMessage": "Failed:"
+	"ldap.timeouts": {
+		"defaultMessage": "Timeouts"
+	},
+	"ldap.timeouts.desc": {
+		"defaultMessage": "Connection and search timeout settings (in milliseconds)"
 	},
 	"ldap.title": {
 		"defaultMessage": "LDAP Authentication"
 	},
+	"ldap.tls-verify": {
+		"defaultMessage": "Verify TLS Certificate"
+	},
+	"ldap.tls-verify.help": {
+		"defaultMessage": "Disable for self-signed certificates (not recommended for production)"
+	},
+	"ldap.url": {
+		"defaultMessage": "LDAP URL (optional, overrides host/port)"
+	},
+	"ldap.url.help": {
+		"defaultMessage": "Full LDAP URL. Use ldaps:// for SSL/TLS. Overrides host and port if set."
+	},
+	"ldap.user-dn-template": {
+		"defaultMessage": "User DN Template (for direct bind, optional)"
+	},
+	"ldap.user-dn-template.help": {
+		"defaultMessage": "Template for constructing the user DN directly. '{{USERNAME}}' will be replaced. Used when no service account is configured."
+	},
+	"ldap.user-sync": {
+		"defaultMessage": "User Sync"
+	},
+	"ldap.user-sync.button": {
+		"defaultMessage": "Sync LDAP Users"
+	},
+	"ldap.user-sync.complete": {
+		"defaultMessage": "Sync Complete:"
+	},
+	"ldap.user-sync.desc": {
+		"defaultMessage": "Manually sync all LDAP users into Better NPM. New users will be created, existing users will be updated."
+	},
+	"ldap.user-sync.error": {
+		"defaultMessage": "User sync failed"
+	},
+	"ldap.user-sync.failed": {
+		"defaultMessage": "Sync Failed:"
+	},
+	"ldap.user-sync.syncing": {
+		"defaultMessage": "Syncing Users..."
+	},
+	"lets-encrypt": {
+		"defaultMessage": "Let's Encrypt"
+	},
+	"lets-encrypt-via-dns": {
+		"defaultMessage": "Let's Encrypt via DNS"
+	},
+	"lets-encrypt-via-http": {
+		"defaultMessage": "Let's Encrypt via HTTP"
+	},
 	"loading": {
 		"defaultMessage": "Loading…"
 	},
-	"login.sso": {
-		"defaultMessage": "Single Sign-On"
+	"location.advanced-config": {
+		"defaultMessage": "Has custom Nginx configuration"
 	},
-	"login.sso.authenticating": {
-		"defaultMessage": "Authenticating via SSO..."
+	"location.filter": {
+		"defaultMessage": "Filter by path or destination"
 	},
 	"login.2fa-code": {
 		"defaultMessage": "Verification Code"
@@ -761,8 +776,59 @@
 	"login.2fa-verify": {
 		"defaultMessage": "Verify"
 	},
+	"login.sso": {
+		"defaultMessage": "Single Sign-On"
+	},
+	"login.sso.authenticating": {
+		"defaultMessage": "Authenticating via SSO..."
+	},
 	"login.title": {
 		"defaultMessage": "Login to your account"
+	},
+	"logs": {
+		"defaultMessage": "Logs"
+	},
+	"logs.channel.access": {
+		"defaultMessage": "Access"
+	},
+	"logs.channel.error": {
+		"defaultMessage": "Error"
+	},
+	"logs.download": {
+		"defaultMessage": "Download"
+	},
+	"logs.empty": {
+		"defaultMessage": "No log entries yet."
+	},
+	"logs.level": {
+		"defaultMessage": "Level"
+	},
+	"logs.level.all": {
+		"defaultMessage": "All Levels"
+	},
+	"logs.lines": {
+		"defaultMessage": "Lines"
+	},
+	"logs.live": {
+		"defaultMessage": "Live"
+	},
+	"logs.paused": {
+		"defaultMessage": "Paused"
+	},
+	"logs.refresh": {
+		"defaultMessage": "Refresh"
+	},
+	"logs.search-placeholder": {
+		"defaultMessage": "Search log…"
+	},
+	"logs.source": {
+		"defaultMessage": "Source"
+	},
+	"logs.source.system": {
+		"defaultMessage": "System"
+	},
+	"logs.truncated-warning": {
+		"defaultMessage": "Only the most recent portion of this file is shown."
 	},
 	"nginx-config.label": {
 		"defaultMessage": "Custom Nginx Configuration"
@@ -860,11 +926,20 @@
 	"password.show": {
 		"defaultMessage": "Show Password"
 	},
+	"permissions.allowed-proxy-hosts": {
+		"defaultMessage": "Allowed Proxy Hosts"
+	},
+	"permissions.allowed-proxy-hosts-help": {
+		"defaultMessage": "Grants additional access to selected proxy hosts created by other users (in addition to the user's own created hosts)."
+	},
 	"permissions.hidden": {
 		"defaultMessage": "Hidden"
 	},
 	"permissions.manage": {
 		"defaultMessage": "Manage"
+	},
+	"permissions.no-proxy-hosts": {
+		"defaultMessage": "No proxy hosts found"
 	},
 	"permissions.view": {
 		"defaultMessage": "View Only"
@@ -1003,6 +1078,9 @@
 	},
 	"test": {
 		"defaultMessage": "Test"
+	},
+	"unknown-error": {
+		"defaultMessage": "Unknown error"
 	},
 	"update-available": {
 		"defaultMessage": "Update Available: {latestVersion}"

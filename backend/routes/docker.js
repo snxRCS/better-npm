@@ -1,6 +1,5 @@
 import express from "express";
 import http from "node:http";
-import fs from "node:fs";
 import jwtdecode from "../lib/express/jwt-decode.js";
 import { debug, express as logger } from "../logger.js";
 

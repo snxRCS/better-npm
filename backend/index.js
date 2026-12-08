@@ -27,7 +27,9 @@ async function appStart() {
 		})
 		.then(() => {
 			internalCertificate.initTimer();
-			internalIpRanges.initTimer();
+			if (IP_RANGES_FETCH_ENABLED) {
+				internalIpRanges.initTimer();
+			}
 			internalUptimeChecker.initTimer();
 
 			const server = app.listen(3000, () => {

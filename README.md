@@ -23,13 +23,17 @@ A community-driven fork of [Nginx Proxy Manager](https://github.com/NginxProxyMa
 ### Monitoring & Observability
 - **Uptime Monitor** — Background health checks every 60 seconds with live status badges on every proxy host; dedicated Uptime page with response times and uptime % over last 100 checks
 - **Live Traffic** — Real-time view of incoming requests from nginx access logs; shows host, method, path, status code, and response time
+- **Log Viewer** — Dedicated Logs view (`/logs`) and per-host log inspection modal for system, Let's Encrypt, and proxy/stream/redirection/404 logs
 
 ### UI & Productivity
 - **Docker Container Selector** — When adding a proxy host, pick a running Docker container from a dropdown to auto-fill the forward hostname and port
+- **Per-Path Access Lists & Sortable Tables** — Assign access lists per custom location and sort proxy host/stream/redirection tables
 - **Modern Sidebar UI** — Redesigned vertical sidebar with responsive mobile support and tabbed proxy host modal
-- **Internationalization** — English and German, extensible to more languages
+- **Internationalization** — 27 languages including English and German
 
-### Infrastructure
+### Infrastructure & Security
+- **Hardened NGINX `1.31.10` Base** — Custom Debian Trixie base image compiling NGINX `1.31.10` + LuaJIT2 + `lua-nginx-module` from source (includes fixes for `nginx2root` CVE-2026-123007/123633 and CVE-2026-132779)
+- **Auth Rate Limiting & Peer Secret** — Built-in login/2FA rate limiting, timing-safe auth checks, and token revocation on password change
 - **Docker Multi-Arch** — `amd64` and `arm64` via GitHub Container Registry
 - **Automated CI/CD** — Auto-versioning, Docker builds, GitHub Releases, Docs deployment
 
@@ -123,6 +127,7 @@ All standard NPM environment variables are supported. LDAP/SSO configuration is 
 | Variable | Description |
 |----------|-------------|
 | `TZ` | Timezone (e.g., `Europe/Berlin`) |
+| `NPM_ADMIN_PORT` | Custom Admin UI port (default: `81`) |
 | `DISABLE_IPV6` | Set to `true` if IPv6 is not available |
 | `DB_SQLITE_FILE` | Custom SQLite file path |
 | `DB_MYSQL_HOST` | MariaDB/MySQL hostname |
@@ -212,5 +217,5 @@ Fork of [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-m
 
 MIT — Same as the original project.
 
-<!-- Updated 2026-05-17 -->
+<!-- Updated 2026-12-08 -->
 

@@ -18,7 +18,7 @@ export function SiteFooter() {
 			<div className="container-xl">
 				<div className="d-flex flex-wrap align-items-center justify-content-between gap-2" style={{ fontSize: "0.8rem" }}>
 					<div className="text-secondary">
-						© 2025 Better NPM Contributors
+						© 2026 Better NPM Contributors
 						{" · "}
 						<a
 							href={`https://github.com/snxRCS/better-npm/releases/tag/${getVersion()}`}

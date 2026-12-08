@@ -2,7 +2,7 @@
 	"openapi": "3.1.0",
 	"info": {
 		"title": "Better NPM API",
-		"version": "2.x.x",
+		"version": "3.x.x",
 		"description": "This is the API documentation for Better NPM.\n\nMost endpoints require authentication via Bearer Token (JWT). You can generate a token by logging in via the `POST /tokens` endpoint.\n\nFor more information, visit the [Documentation](https://github.com/snxRCS/better-npm/wiki)."
 	},
 	"servers": [
@@ -23,6 +23,10 @@
 		{
 			"name": "audit-log",
 			"description": "Endpoints related to Audit Logs"
+		},
+		{
+			"name": "logs",
+			"description": "Endpoints for viewing system, Let's Encrypt and per-host logs"
 		},
 		{
 			"name": "access-lists",
@@ -79,6 +83,16 @@
 		"/audit-log/{id}": {
 			"get": {
 				"$ref": "./paths/audit-log/id/get.json"
+			}
+		},
+		"/logs/sources": {
+			"get": {
+				"$ref": "./paths/logs/sources/get.json"
+			}
+		},
+		"/logs/tail": {
+			"get": {
+				"$ref": "./paths/logs/tail/get.json"
 			}
 		},
 		"/nginx/access-lists": {

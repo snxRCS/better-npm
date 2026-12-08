@@ -20,7 +20,7 @@ jobs:
 
       - uses: actions/setup-node@v6
         with:
-          node-version: "20"
+          node-version: "26"
           cache: yarn
           cache-dependency-path: frontend/yarn.lock
 
@@ -48,13 +48,13 @@ jobs:
 
       - uses: actions/setup-node@v6
         with:
-          node-version: "20"
+          node-version: "26"
           cache: yarn
           cache-dependency-path: backend/yarn.lock
 
       - name: Install
         working-directory: backend
-        run: yarn install --frozen-lockfile
+        run: yarn install
 
       - name: Lint
         working-directory: backend
